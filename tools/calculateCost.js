@@ -52,8 +52,9 @@ function processProxyData(inputText) {
   const priceMap = {
     1: inputText.includes('an1') ? 15 : 14, // nghìn đồng
     2: 24,
-    3: 45,
-    4: 82,
+    3: 35,
+    4: 45,
+    5: 82,
   }
 
   const proxyStats = {
@@ -61,6 +62,7 @@ function processProxyData(inputText) {
     2: { newCount: 0, renewCount: 0 },
     3: { newCount: 0, renewCount: 0 },
     4: { newCount: 0, renewCount: 0 },
+    5: { newCount: 0, renewCount: 0 },
   }
 
   const lines = inputText.trim().split('\n')
@@ -74,7 +76,7 @@ function processProxyData(inputText) {
     const renewCount = parts.length >= 3 ? parseInt(parts[2]) || 0 : 0
 
     const id = parseInt(text1.slice(-1))
-    if (![1, 2, 3, 4].includes(id)) continue
+    if (![1, 2, 3, 4, 5].includes(id)) continue
 
     proxyStats[id].newCount += newCount
     proxyStats[id].renewCount += renewCount
@@ -83,15 +85,16 @@ function processProxyData(inputText) {
   const idNames = {
     1: 'tuần',
     2: '2 tuần',
-    3: 'tháng',
-    4: 'dân cư',
+    3: '3 tuần',
+    4: 'tháng',
+    5: 'dân cư',
   }
 
   let result = 'tổng:\n'
   let formulaParts = []
   let total = 0
 
-  for (const id of [1, 2, 3, 4]) {
+  for (const id of [1, 2, 3, 4, 5]) {
     const { newCount, renewCount } = proxyStats[id]
     const subTotal = newCount + renewCount
     if (subTotal === 0) continue
