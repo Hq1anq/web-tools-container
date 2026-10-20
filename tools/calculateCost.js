@@ -49,8 +49,9 @@ export function calculateProxy() {
 }
 
 function processProxyData(inputText) {
+  const usePrice15 = inputText.includes('an1') | inputText.includes('hung1') | inputText.includes('chung1')
   const priceMap = {
-    1: inputText.includes('an1') ? 15 : 14, // nghìn đồng
+    1: usePrice15 ? 15 : 14,
     2: 24,
     3: 35,
     4: 45,
