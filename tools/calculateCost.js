@@ -30,7 +30,6 @@ export function calculateProxy() {
     const output = processProxyData(input)
     outputElem.textContent = output
 
-    // Auto copy output to clipboard
     navigator.clipboard
       .writeText(output)
       .then(() => {
